@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>KuryeKasa — Esnaf Kurye Paket &amp; Kâr Takibi</title>
+  <meta name="description" content="Esnaf kuryeler için dükkan bazlı paket sayacı, gün sonu alacak hesaplama ve günlük, haftalık, aylık kâr karşılaştırma uygulaması.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#059669">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KuryeKasa">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="./icons/favicon.svg" alt="" class="brand-logo" width="36" height="36">
+          <div class="brand-text">
+            <span class="brand-name">KuryeKasa</span>
+            <span class="brand-sub" id="brand-subtitle">Esnaf Kurye Hesap</span>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="Ana menü">
+          <button type="button" class="nav-btn is-active" data-tab="today" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <span>Bugün</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="analytics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Kâr Analizi</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="shops">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>
+            <span>Dükkanlar</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Ayarlar</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-install" id="header-install-btn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Uygulamayı Kur</span>
+          </button>
+          <span class="offline-pill" id="offline-indicator" hidden>Çevrimdışı</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PWA Install Banner (dismissible) -->
+    <div class="install-banner" id="install-banner" hidden>
+      <div class="install-banner-inner">
+        <div class="install-banner-info">
+          <span class="install-badge">PWA</span>
+          <div>
+            <strong>Uygulama olarak ana ekrana ekle</strong>
+            <p>İnternetsiz çalışır, telefonuna normal uygulama gibi kurulur.</p>
+          </div>
+        </div>
+        <div class="install-banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="banner-install-btn">Yükle</button>
+          <button type="button" class="btn-icon" id="banner-dismiss-btn" aria-label="Kurulum önerisini kapat">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Views -->
+    <main class="main-content" id="main-content">
+      <!-- TAB 1: BUGÜN (GÜNLÜK PAKET & GÜN SONU ALACAK) -->
+      <section class="tab-panel is-active" id="panel-today" data-panel="today" aria-label="Günlük paket ve kazanç takibi">
+        <!-- Date Navigation Bar -->
+        <div class="date-bar">
+          <button type="button" class="btn-icon" id="prev-day-btn" aria-label="Önceki gün">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="date-picker-wrap">
+            <button type="button" class="date-label-btn" id="date-display-btn" aria-label="Tarih seç">
+              <span class="date-badge" id="date-relative-badge">Bugün</span>
+              <span class="date-text" id="date-display-text">31 Aralık Perşembe</span>
+            </button>
+            <input type="date" id="date-input" class="visually-hidden-input" aria-label="Tarih değiştir">
+          </div>
+          <button type="button" class="btn-icon" id="next-day-btn" aria-label="Sonraki gün">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="goto-today-btn" hidden>Bugüne Dön</button>
+        </div>
+
+        <!-- Daily Hero Summary -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <p class="hero-eyebrow">GÜN SONU ALACAK (BRÜT GELİR)</p>
+              <div class="hero-amount tabular" id="today-gross">0 ₺</div>
+              <div class="hero-subrow">
+                <span class="delta-pill" id="today-vs-yesterday">Dün ile eşit</span>
+                <span class="hero-unpaid" id="today-unpaid-note"></span>
+              </div>
+            </div>
+            <div class="hero-pkg-circle">
+              <span class="hero-pkg-num tabular" id="today-packages">0</span>
+              <span class="hero-pkg-label">PAKET</span>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <span class="metric-label">Dükkan Alacağı</span>
+              <strong class="metric-val tabular" id="today-shop-rev">0 ₺</strong>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label">Bahşiş</span>
+              <strong class="metric-val tabular" id="today-tips">0 ₺</strong>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label">Günlük Masraf</span>
+              <strong class="metric-val tabular text-danger" id="today-expenses">0 ₺</strong>
+            </div>
+            <div class="hero-metric hero-metric-net">
+              <span class="metric-label">Günlük Net Kâr</span>
+              <strong class="metric-val tabular text-success" id="today-net">0 ₺</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State (when no shops added yet) -->
+        <div class="welcome-card" id="empty-shops-welcome" hidden>
+          <div class="welcome-icon" aria-hidden="true">🛵</div>
+          <h2>Hoş Geldin! Hemen Başlayalım</h2>
+          <p>Çalıştığın dükkanları ve paket başı ücretlerini ekle; gün içinde tek dokunuşla paket say, gün sonunda kimin ne kadar ödeyeceğini ve aylık net kârını otomatik gör.</p>
+          <div class="welcome-actions">
+            <button type="button" class="btn btn-primary" id="welcome-add-shop-btn">+ İlk Dükkanını Ekle</button>
+            <button type="button" class="btn btn-secondary" id="welcome-load-demo-btn">Örnek Veri ile İncele</button>
+          </div>
+        </div>
+
+        <!-- Shops Daily Counter Grid -->
+        <div class="section-block" id="daily-shops-section">
+          <div class="section-header">
+            <div>
+              <h2>Paket Sayacı</h2>
+              <p class="section-desc">Paket attıkça dükkan kartından hızlıca artır</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="quick-add-shop-btn">+ Dükkan</button>
+          </div>
+          <div class="shop-counter-grid" id="daily-shop-list"></div>
+        </div>
+
+        <!-- Two Column Secondary Row: Tips & Expenses + End-of-Day Receipt -->
+        <div class="two-col-grid" id="daily-secondary-grid">
+          <!-- Tips & Expenses Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Bahşiş &amp; Masraflar</h3>
+                <p class="card-sub">Yakıt, yemek ve bakım giderlerini düşerek net kârı gör</p>
+              </div>
+              <div class="card-header-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="edit-tip-btn">+ Bahşiş</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="add-expense-btn">+ Masraf</button>
+              </div>
+            </div>
+
+            <div class="tip-row">
+              <div class="tip-info">
+                <span class="cat-badge">💵</span>
+                <div>
+                  <strong>Günlük Bahşiş</strong>
+                  <span class="muted-small">Alacağa eklenir, net kârı artırır</span>
+                </div>
+              </div>
+              <div class="tip-controls">
+                <strong class="tabular" id="tip-row-amount">0 ₺</strong>
+                <button type="button" class="btn btn-ghost btn-xs" id="tip-inline-edit-btn">Düzenle</button>
+              </div>
+            </div>
+
+            <div class="expense-list" id="daily-expense-list"></div>
+          </div>
+
+          <!-- End of Day Shop Breakdown Receipt -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Gün Sonu Hesap Fişi</h3>
+                <p class="card-sub">Dükkan bazlı alacak ve tahsilat durumu</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-eod-btn" title="Gün sonu özetini kopyala">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Kopyala</span>
+              </button>
+            </div>
+            <div class="eod-breakdown" id="eod-breakdown"></div>
+            <div class="day-note-box">
+              <label for="day-note-input" class="field-label-sm">Günlük Not (opsiyonel)</label>
+              <input type="text" id="day-note-input" class="input-sm" placeholder="Örn: Akşam yağmurda yoğunluk vardı..." maxlength="140">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KÂR ANALİZİ (GÜNLÜK / HAFTALIK / AYLIK KARŞILAŞTIRMA) -->
+      <section class="tab-panel" id="panel-analytics" data-panel="analytics" aria-label="Günlük, haftalık ve aylık kâr analizi" hidden>
+        <!-- Month Selector -->
+        <div class="date-bar">
+          <button type="button" class="btn-icon" id="prev-month-btn" aria-label="Önceki ay">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="month-title-wrap">
+            <span class="date-badge">Seçili Ay</span>
+            <strong class="date-text" id="analytics-month-label">Aralık 2026</strong>
+          </div>
+          <button type="button" class="btn-icon" id="next-month-btn" aria-label="Sonraki ay">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Monthly Net Profit Hero & Target Progress -->
+        <div class="card profit-hero-card">
+          <div class="profit-hero-top">
+            <div>
+              <p class="eyebrow">SEÇİLİ AY NET KÂR</p>
+              <div class="profit-big tabular" id="an-month-net">0 ₺</div>
+              <div class="profit-compare-line" id="an-month-compare-line"></div>
+            </div>
+            <div class="profit-mini-stats">
+              <div class="mini-stat">
+                <span>Toplam Paket</span>
+                <strong class="tabular" id="an-month-pkgs">0</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Brüt Gelir</span>
+                <strong class="tabular" id="an-month-gross">0 ₺</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Toplam Gider</span>
+                <strong class="tabular text-danger" id="an-month-exp">0 ₺</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Çalışılan Gün</span>
+                <strong class="tabular" id="an-month-days">0 gün</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="target-progress-wrap" id="an-target-wrap">
+            <div class="target-header">
+              <span>Aylık Kâr Hedefi (<strong class="tabular" id="an-target-goal">45.000 ₺</strong>)</span>
+              <strong class="tabular" id="an-target-pct">%0</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="an-target-bar-role">
+              <div class="progress-fill" id="an-target-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Way Comparison Strip: Daily vs Weekly vs Monthly -->
+        <div class="compare-grid" id="an-compare-grid">
+          <div class="card compare-card">
+            <div class="compare-head">
+              <span class="compare-tag">GÜNLÜK KIYAS</span>
+              <span class="delta-pill" id="cmp-day-pill">—</span>
+            </div>
+            <div class="compare-val tabular" id="cmp-day-val">0 ₺</div>
+            <p class="compare-sub" id="cmp-day-sub">Dün: 0 ₺</p>
+          </div>
+          <div class="card compare-card">
+            <div class="compare-head">
+              <span class="compare-tag">HAFTALIK KIYAS</span>
+              <span class="delta-pill" id="cmp-week-pill">—</span>
+            </div>
+            <div class="compare-val tabular" id="cmp-week-val">0 ₺</div>
+            <p class="compare-sub" id="cmp-week-sub">Geçen hafta: 0 ₺</p>
+          </div>
+          <div class="card compare-card">
+            <div class="compare-head">
+              <span class="compare-tag">AYLIK KIYAS</span>
+              <span class="delta-pill" id="cmp-month-pill">—</span>
+            </div>
+            <div class="compare-val tabular" id="cmp-month-val">0 ₺</div>
+            <p class="compare-sub" id="cmp-month-sub">Geçen ay: 0 ₺</p>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span>Günlük Ort. Net Kâr</span>
+            <strong class="tabular" id="kpi-avg-day-profit">0 ₺</strong>
+          </div>
+          <div class="kpi-box">
+            <span>Günlük Ort. Paket</span>
+            <strong class="tabular" id="kpi-avg-day-pkgs">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span>Paket Başı Net Kâr</span>
+            <strong class="tabular" id="kpi-net-per-pkg">0 ₺</strong>
+          </div>
+          <div class="kpi-box">
+            <span>Ayın En Kârlı Günü</span>
+            <strong class="tabular" id="kpi-best-day">—</strong>
+          </div>
+        </div>
+
+        <!-- Chart Card with Switcher (Günlük / Haftalık / Aylık) -->
+        <div class="card chart-card">
+          <div class="chart-card-head">
+            <div>
+              <h2 id="chart-title">Günlere Göre Net Kâr</h2>
+              <p class="card-sub" id="chart-subtitle">Çubuklara dokunarak detay görebilirsin</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Grafik periyodu">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-chart-mode="daily">Günlük</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="weekly">Haftalık</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="monthly">Aylık</button>
+            </div>
+          </div>
+
+          <div class="chart-stage" id="chart-stage"></div>
+          <div class="chart-legend" id="chart-legend"></div>
+
+          <!-- Period Comparison Table -->
+          <div class="period-table-wrap">
+            <h3 class="sub-heading" id="period-table-title">Dönem Karşılaştırma Listesi</h3>
+            <div class="period-list" id="period-comparison-list"></div>
+          </div>
+        </div>
+
+        <!-- Shop & Expense Breakdowns -->
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Dükkan Bazlı Kazanç</h3>
+                <p class="card-sub">Seçili ayda dükkanlardan elde edilen gelir</p>
+              </div>
+            </div>
+            <div class="breakdown-list" id="an-shop-breakdown"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Gider Dağılımı</h3>
+                <p class="card-sub">Seçili aydaki masraf kalemlerin</p>
+              </div>
+            </div>
+            <div class="breakdown-list" id="an-expense-breakdown"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DÜKKANLAR -->
+      <section class="tab-panel" id="panel-shops" data-panel="shops" aria-label="Dükkan yönetimi" hidden>
+        <div class="section-header">
+          <div>
+            <h1>Dükkanlarım</h1>
+            <p class="section-desc">Paket başı ücretleri ve opsiyonel günlük sabit ücretleri buradan yönet</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="shops-add-btn">+ Yeni Dükkan</button>
+        </div>
+
+        <div class="shops-manage-grid" id="shops-manage-list"></div>
+      </section>
+
+      <!-- TAB 4: AYARLAR -->
+      <section class="tab-panel" id="panel-settings" data-panel="settings" aria-label="Ayarlar ve yedekleme" hidden>
+        <div class="section-header">
+          <div>
+            <h1>Ayarlar &amp; Yedekleme</h1>
+            <p class="section-desc">Görünüm, aylık sabit giderler, PWA kurulumu ve veri yedeği</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Profile & Targets -->
+          <div class="card">
+            <h3>Kurye &amp; Aylık Hedef Ayarları</h3>
+            <form id="settings-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="set-courier-name">Adın / Lakabın (opsiyonel)</label>
+                <input type="text" id="set-courier-name" placeholder="Örn: Ahmet Kurye" maxlength="40">
+              </div>
+              <div class="field">
+                <label for="set-monthly-target">Aylık Net Kâr Hedefi (₺)</label>
+                <span id="target-hint" class="hint">Analiz ekranındaki hedef çubuğunda gösterilir.</span>
+                <input type="number" id="set-monthly-target" min="0" step="500" inputmode="numeric" aria-describedby="target-hint" data-error="target-error">
+                <div id="target-error" class="error-msg"><span role="img" aria-label="Hata">❌</span> 0 veya pozitif bir tutar girin.</div>
+              </div>
+              <div class="field">
+                <label for="set-fixed-costs">Aylık Sabit Giderler (₺)</label>
+                <span id="fixed-hint" class="hint">Bağ-Kur, muhasebe, sigorta vb. aylık sabit giderlerin toplamı.</span>
+                <input type="number" id="set-fixed-costs" min="0" step="100" inputmode="numeric" aria-describedby="fixed-hint" data-error="fixed-error">
+                <div id="fixed-error" class="error-msg"><span role="img" aria-label="Hata">❌</span> 0 veya pozitif bir tutar girin.</div>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="set-include-fixed">
+                <span>Aylık net kâr hesabından sabit giderleri otomatik düş</span>
+              </label>
+              <button type="submit" class="btn btn-primary">Ayarları Kaydet</button>
+            </form>
+          </div>
+
+          <!-- Theme & PWA Install -->
+          <div class="card">
+            <h3>Görünüm &amp; Uygulama (PWA)</h3>
+
+            <div class="setting-group">
+              <span class="field-label">Tema Seçimi</span>
+              <p class="card-sub">Gece veya güneşli gündüz sürüşüne göre seçebilirsin.</p>
+              <div class="theme-picker" role="radiogroup" aria-label="Renk teması">
+                <button type="button" class="theme-option" data-theme="system" aria-pressed="true">
+                  <span aria-hidden="true">🖥️</span>
+                  <span>Sistem</span>
+                </button>
+                <button type="button" class="theme-option" data-theme="light" aria-pressed="false">
+                  <span aria-hidden="true">☀️</span>
+                  <span>Açık</span>
+                </button>
+                <button type="button" class="theme-option" data-theme="dark" aria-pressed="false">
+                  <span aria-hidden="true">🌙</span>
+                  <span>Koyu</span>
+                </button>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="setting-group">
+              <span class="field-label">Telefonuna Uygulama Olarak Ekle</span>
+              <p class="card-sub" id="pwa-status-text">KuryeKasa bir PWA'dır; uygulama mağazası gerekmeden ana ekranına eklenip çevrimdışı çalışır.</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="settings-install-btn">Ana Ekrana Ekle</button>
+                <button type="button" class="btn btn-secondary" id="ios-guide-btn">iPhone / Safari Kurulumu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backup & Data Management -->
+          <div class="card">
+            <h3>Veri Yedekleme &amp; Dışa Aktarma</h3>
+            <p class="card-sub">Tüm verilerin güvenle cihazında saklanır. Telefon değiştirirken JSON yedeğini alabilir veya aylık Excel/CSV raporu indirebilirsin.</p>
+
+            <div class="action-list">
+              <button type="button" class="btn btn-secondary btn-full" id="export-csv-btn">📊 Seçili Ayı Excel (CSV) İndir</button>
+              <button type="button" class="btn btn-secondary btn-full" id="export-json-btn">💾 Tam Yedek İndir (JSON)</button>
+              <label class="btn btn-secondary btn-full file-btn">
+                <span>📂 Yedekten Geri Yükle (JSON)</span>
+                <input type="file" id="import-json-input" accept="application/json,.json" hidden>
+              </label>
+              <hr class="divider">
+              <button type="button" class="btn btn-ghost btn-full" id="load-demo-btn">✨ 3 Aylık Örnek Veri Yükle</button>
+              <button type="button" class="btn btn-danger-ghost btn-full" id="reset-all-btn">🗑️ Tüm Verileri Temizle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Alt menü">
+      <button type="button" class="bottom-nav-btn is-active" data-tab="today" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span>Bugün</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="analytics">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>Analiz</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="shops">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/></svg>
+        <span>Dükkanlar</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Ayarlar</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: ADD / EDIT SHOP -->
+  <dialog id="shop-dialog" closedby="any" aria-labelledby="shop-dialog-title">
+    <div class="dialog-header">
+      <h1 id="shop-dialog-title">Yeni Dükkan Ekle</h1>
+      <button type="button" class="btn-icon" data-close-dialog="shop-dialog" aria-label="Kapat">✕</button>
+    </div>
+    <form id="shop-form" class="form-stack" novalidate>
+      <input type="hidden" id="shop-id">
+      <div class="field">
+        <label for="shop-name">Dükkan Adı</label>
+        <input type="text" id="shop-name" required minlength="2" maxlength="50" placeholder="Örn: Usta Döner & Kebap" autofocus data-error="shop-name-err">
+        <div id="shop-name-err" class="error-msg"><span role="img" aria-label="Hata">❌</span> En az 2 karakterlik bir dükkan adı girin.</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="shop-price">Paket Başı Ücret (₺)</label>
+          <input type="number" id="shop-price" required min="1" step="0.5" inputmode="decimal" placeholder="75" data-error="shop-price-err">
+          <div id="shop-price-err" class="error-msg"><span role="img" aria-label="Hata">❌</span> 0'dan büyük bir paket ücreti girin.</div>
+        </div>
+        <div class="field">
+          <label for="shop-base-fee">Günlük Sabit Ücret (₺)</label>
+          <span id="base-fee-hint" class="hint">Opsiyonel (yoksa 0 bırak)</span>
+          <input type="number" id="shop-base-fee" min="0" step="10" inputmode="numeric" value="0" aria-describedby="base-fee-hint" data-error="shop-base-err">
+          <div id="shop-base-err" class="error-msg"><span role="img" aria-label="Hata">❌</span> Geçerli bir tutar girin.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="shop-payment-note">Ödeme Şekli / Not</label>
+        <input type="text" id="shop-payment-note" maxlength="60" placeholder="Örn: Gün sonu nakit, Haftalık Pazartesi IBAN">
+      </div>
+
+      <div class="field">
+        <span class="field-label">Renk Etiketi</span>
+        <div class="color-swatches" id="shop-color-swatches" role="radiogroup" aria-label="Dükkan rengi"></div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" data-close-dialog="shop-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary" id="shop-submit-btn">Dükkanı Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 2: ADD EXPENSE -->
+  <dialog id="expense-dialog" closedby="any" aria-labelledby="expense-dialog-title">
+    <div class="dialog-header">
+      <h1 id="expense-dialog-title">Masraf Ekle</h1>
+      <button type="button" class="btn-icon" data-close-dialog="expense-dialog" aria-label="Kapat">✕</button>
+    </div>
+    <form id="expense-form" class="form-stack" novalidate>
+      <div class="field">
+        <label for="exp-category">Masraf Türü</label>
+        <select id="exp-category" required>
+          <option value="yakit">⛽ Yakıt / Benzin</option>
+          <option value="yemek">🍽️ Yemek / Çay</option>
+          <option value="bakim">🔧 Bakım / Yağ / Lastik</option>
+          <option value="vergi">🧾 Bağ-Kur / Muhasebe</option>
+          <option value="diger">📦 Diğer Masraf</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="exp-amount">Tutar (₺)</label>
+        <input type="number" id="exp-amount" required min="1" step="1" inputmode="decimal" placeholder="250" autofocus data-error="exp-amount-err">
+        <div id="exp-amount-err" class="error-msg"><span role="img" aria-label="Hata">❌</span> 0'dan büyük bir masraf tutarı girin.</div>
+      </div>
+      <div class="field">
+        <label for="exp-label">Açıklama (opsiyonel)</label>
+        <input type="text" id="exp-label" maxlength="60" placeholder="Örn: Opet benzin, öğle yemeği">
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" data-close-dialog="expense-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary">Masrafı Ekle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 3: EDIT TIP -->
+  <dialog id="tip-dialog" closedby="any" aria-labelledby="tip-dialog-title">
+    <div class="dialog-header">
+      <h1 id="tip-dialog-title">Günlük Bahşiş</h1>
+      <button type="button" class="btn-icon" data-close-dialog="tip-dialog" aria-label="Kapat">✕</button>
+    </div>
+    <form id="tip-form" class="form-stack" novalidate>
+      <div class="field">
+        <label for="tip-amount">Toplam Bahşiş Tutarı (₺)</label>
+        <span id="tip-hint" class="hint">O gün aldığın nakit veya online bahşişlerin toplamı</span>
+        <input type="number" id="tip-amount" required min="0" step="5" inputmode="numeric" autofocus aria-describedby="tip-hint" data-error="tip-amount-err">
+        <div id="tip-amount-err" class="error-msg"><span role="img" aria-label="Hata">❌</span> 0 veya pozitif bir tutar girin.</div>
+      </div>
+      <div class="quick-chips">
+        <button type="button" class="chip-btn" data-add-tip="20">+20 ₺</button>
+        <button type="button" class="chip-btn" data-add-tip="50">+50 ₺</button>
+        <button type="button" class="chip-btn" data-add-tip="100">+100 ₺</button>
+        <button type="button" class="chip-btn" data-add-tip="0" data-set-tip="0">Sıfırla</button>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" data-close-dialog="tip-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 4: DIRECT PACKAGE COUNT INPUT -->
+  <dialog id="pkg-dialog" closedby="any" aria-labelledby="pkg-dialog-title">
+    <div class="dialog-header">
+      <h1 id="pkg-dialog-title">Paket Sayısını Düzenle</h1>
+      <button type="button" class="btn-icon" data-close-dialog="pkg-dialog" aria-label="Kapat">✕</button>
+    </div>
+    <form id="pkg-form" class="form-stack" novalidate>
+      <input type="hidden" id="pkg-shop-id">
+      <div class="field">
+        <label for="pkg-count-input" id="pkg-shop-label">Paket Adedi</label>
+        <input type="number" id="pkg-count-input" required min="0" step="1" inputmode="numeric" autofocus data-error="pkg-count-err">
+        <div id="pkg-count-err" class="error-msg"><span role="img" aria-label="Hata">❌</span> 0 veya pozitif tam sayı girin.</div>
+      </div>
+      <div class="field">
+        <label for="pkg-price-input">Bu Gün İçin Paket Başı Ücret (₺)</label>
+        <span id="pkg-price-hint" class="hint">Sadece seçili güne özel zam/fark varsa değiştirebilirsin.</span>
+        <input type="number" id="pkg-price-input" required min="0" step="0.5" inputmode="decimal" aria-describedby="pkg-price-hint" data-error="pkg-price-err">
+        <div id="pkg-price-err" class="error-msg"><span role="img" aria-label="Hata">❌</span> Geçerli bir tutar girin.</div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" data-close-dialog="pkg-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary">Güncelle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 5: IOS PWA INSTALL GUIDE -->
+  <dialog id="ios-install-dialog" closedby="any" aria-labelledby="ios-dialog-title">
+    <div class="dialog-header">
+      <h1 id="ios-dialog-title">iPhone / Safari'ye Uygulama Ekle</h1>
+      <button type="button" class="btn-icon" data-close-dialog="ios-install-dialog" aria-label="Kapat">✕</button>
+    </div>
+    <div class="ios-steps">
+      <div class="ios-step">
+        <span class="step-num">1</span>
+        <p>Bu sayfayı <strong>Safari</strong> tarayıcısında aç ve alt bardaki <strong>Paylaş</strong> simgesine dokun.</p>
+      </div>
+      <div class="ios-step">
+        <span class="step-num">2</span>
+        <p>Açılan menüde aşağı kaydırıp <strong>"Ana Ekrana Ekle"</strong> seçeneğine dokun.</p>
+      </div>
+      <div class="ios-step">
+        <span class="step-num">3</span>
+        <p>Sağ üstten <strong>"Ekle"</strong> butonuna bas. KuryeKasa artık telefonunda uygulama gibi açılacak!</p>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-primary" data-close-dialog="ios-install-dialog" autofocus>Anladım</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL 6: CONFIRMATION -->
+  <dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-header">
+      <h1 id="confirm-dialog-title">Onaylıyor musun?</h1>
+      <button type="button" class="btn-icon" data-close-dialog="confirm-dialog" aria-label="Kapat">✕</button>
+    </div>
+    <p id="confirm-dialog-message" class="confirm-text"></p>
+    <form method="dialog" class="dialog-footer">
+      <button type="submit" value="cancel" class="btn btn-ghost" autofocus>Vazgeç</button>
+      <button type="submit" value="confirm" class="btn btn-danger" id="confirm-ok-btn">Onayla</button>
+    </form>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
